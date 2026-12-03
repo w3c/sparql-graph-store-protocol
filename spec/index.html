@@ -369,10 +369,15 @@
           Implementations MUST use the response status codes defined in
           HTTP [[[RFC9110#status.codes]]] to indicate the success or
           failure of an operation. Developers should consult the HTTP
-          specification for detailed definitions of each status code. For
-          example, in response to operations involving an RDF payload, if the
+          specification for detailed definitions of each status code.</p>
+        <p>If the
           attempt to parse the RDF payload according to the provided
-          <em>Content-Type</em> fails then the server MUST respond with a <code>400 Bad Request</code>.</p>
+          <em>Content-Type</em> fails then the server MUST respond with a <code>400 Bad Request</code>.
+          Where parsing an RDF payload fails, the server MUST leave the Graph Store unchanged by the request.
+          When the content is syntactically correct, but contains ill-type literals, the responds depends
+          on the services polocy on their acceptance</p>
+        <p>If the resource could not be created or modified with the request IRI (perhaps due to security considerations),
+          the server must respond with a <code>401 Unauthorized</code>
         <p>
           A request using an unsupported HTTP verb in conjunction with a
           malformed or unsupported request syntax MUST receive a response with
