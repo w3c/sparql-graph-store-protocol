@@ -374,10 +374,11 @@
           attempt to parse the RDF payload according to the provided
           <em>Content-Type</em> fails then the server MUST respond with a <code>400 Bad Request</code>.
           Where parsing an RDF payload fails, the server MUST leave the Graph Store unchanged by the request.
-          When the content is syntactically correct, but contains ill-type literals, the responds depends
-          on the services polocy on their acceptance</p>
-        <p>If the resource could not be created or modified with the request IRI (perhaps due to security considerations),
-          the server must respond with a <code>401 Unauthorized</code>
+          When the content is syntactically correct, but contains ill-type literals, the response depends
+          on the service's policy on their acceptance</p>
+        <p>If the resource identified by the by the request IRI could not be created or modified due to authorization restrictions,
+          the server must respond with a <code>401 Unauthorized</code>.
+          The use of 401 and 403 describe further later in the section regarding security.
         <p>
           A request using an unsupported HTTP verb in conjunction with a
           malformed or unsupported request syntax MUST receive a response with
@@ -388,8 +389,7 @@
         <p>
           If a client issues a POST or PUT with a content type that is not
           understood by the graph store, the implementation MUST respond
-          with <code>415 Unsupported Media Type</code>. The use of 401 and 403
-          is covered later in the section regarding security.</p>
+          with <code>415 Unsupported Media Type</code>.</p>
       </section>
 
       <section id="http-get">
